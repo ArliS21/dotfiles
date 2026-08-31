@@ -7,10 +7,12 @@ QtObject {
     readonly property int bars: 20
     property bool active: false
     property real intensity: 0
+    property var points: []
 
     function setIntensity(v) {
         intensity = Math.max(0, Math.min(1, v / 2000))
         active = intensity > 0.01
+        points = generate(new Array(bars))
     }
     function generate(points) {
         var half = (bars - 1) / 2

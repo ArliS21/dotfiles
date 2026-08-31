@@ -11,32 +11,35 @@ Card {
     property string value: "0%"
     property color tint: Appearance.primary
 
-    implicitWidth: 82
-    implicitHeight: 84
+    implicitWidth: 96
+    implicitHeight: 96
 
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: 12
-        spacing: 6
+        spacing: 4
 
         Text {
             text: root.icon
             color: root.tint
             font.family: "JetBrainsMono Nerd Font"
-            font.pixelSize: 18
+            font.pixelSize: 16
+            Layout.alignment: Qt.AlignHCenter
         }
         Text {
             text: root.value
             color: Appearance.on_surface
             font.family: "JetBrainsMono Nerd Font"
-            font.pixelSize: 20
+            font.pixelSize: 22
             font.weight: Font.Bold
+            Layout.alignment: Qt.AlignHCenter
         }
         Text {
             text: root.label
             color: Appearance.on_surface_variant
             font.family: "JetBrainsMono Nerd Font"
-            font.pixelSize: 11
+            font.pixelSize: 10
+            Layout.alignment: Qt.AlignHCenter
         }
     }
 }

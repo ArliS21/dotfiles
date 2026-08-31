@@ -5,12 +5,13 @@ import QtQuick.Layouts
 import "theme"
 import "components/"
 
-// Barra superior MD3.
+// Dock inferior MD3 (estilo end4-pC): launcher + workspaces + visualizador
+// + media + sistema + audio + reloj, en una franja al pie del monitor.
 PanelWindow {
     id: bar
 
     anchors {
-        top: true
+        bottom: true
         left: true
         right: true
     }
@@ -20,6 +21,8 @@ PanelWindow {
     property var sys: SystemInfo
     property var media: MprisController
     property var viz: Visualizer
+    property var widgetScreen: null
+    screen: widgetScreen
 
     // Lanzador externo (wofi ya está tematizado con la paleta Material You).
     Item {

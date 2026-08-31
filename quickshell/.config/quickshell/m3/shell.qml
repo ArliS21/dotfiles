@@ -107,43 +107,70 @@ ShellRoot {
         TimeService.tick()
     }
 
-    // ── Barra superior ──
+    // ── Dock inferior (estilo end4-pC) ──
     Bar {
         sys: root.sys
         media: root.media
         viz: root.viz
+        widgetScreen: root.widgetScreen
     }
 
-    // ── Widgets de escritorio (esquina inferior-izquierda) ──
+    // ── Widgets de escritorio (esquina superior-izquierda) ──
+    // GridLayout con celdas de tamaño definido: la ventana se ajusta al
+    // contenido real (grid.implicitWidth/Height), así nunca se recorta y
+    // queda responsive al layout.
     PanelWindow {
         id: wpanel
-        anchors { bottom: true; left: true }
-        implicitWidth: col.implicitWidth + 40
-        implicitHeight: col.implicitHeight + 40
+        anchors { top: true; left: true }
+        width: grid.implicitWidth + 48
+        height: grid.implicitHeight + 48
         color: "transparent"
         screen: root.widgetScreen
 
         Item {
             anchors.fill: parent
-            anchors.margins: 20
-            ColumnLayout {
-                id: col
-                anchors.fill: parent
-                spacing: 14
+            anchors.margins: 24
 
-                RowLayout {
-                    spacing: 14
-                    ClockFlower { Layout.alignment: Qt.AlignBottom }
-                    BigClock { Layout.alignment: Qt.AlignBottom }
-                    WeatherCard { weather: root.weather }
+            GridLayout {
+                id: grid
+                anchors.fill: parent
+                columns: 3
+                rowSpacing: 14
+                columnSpacing: 14
+
+                // ── Fila 0: reloj analogico + reloj digital + clima ──
+                ClockFlower { Layout.row: 0; Layout.column: 0; implicitWidth: 168; implicitHeight: 168 }
+
+                BigClock {
+                    Layout.row: 0; Layout.column: 1
+                    Layout.fillWidth: true; Layout.fillHeight: true
                 }
-                RowLayout {
-                    spacing: 14
-                    Resources { sys: root.sys }
-                    CalendarCard { Layout.fillHeight: true }
+
+                WeatherCard {
+                    Layout.row: 0; Layout.column: 2
+                    Layout.fillWidth: true; Layout.fillHeight: true
+                    weather: root.weather
                 }
-                MediaCard { media: root.media }
-                MediaLyrics { media: root.media }
+
+                // ── Fila 1: recursos + calendario + reproductor ──
+                Resources {
+                    Layout.row: 1; Layout.column: 0
+                    Layout.fillWidth: true; Layout.fillHeight: true
+                    sys: root.sys
+                }
+
+                CalendarCard {
+                    Layout.row: 1; Layout.column: 1
+                    Layout.fillWidth: true; Layout.fillHeight: true
+                }
+
+                Column {
+                    Layout.row: 1; Layout.column: 2
+                    Layout.fillWidth: true; Layout.fillHeight: true
+                    spacing: 14
+                    MediaCard { media: root.media; Layout.fillWidth: true }
+                    MediaLyrics { media: root.media; Layout.fillWidth: true }
+                }
             }
         }
     }
