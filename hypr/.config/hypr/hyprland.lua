@@ -55,8 +55,8 @@ hl.on("hyprland.start", function ()
      -- Material You: wallpapers + theme
      hl.exec_cmd("hyprpaper")
      hl.exec_cmd("~/.local/bin/themer -r")
-     -- Widgets de escritorio (Material You)
-     hl.exec_cmd("quickshell -p ~/.config/quickshell/widgets/shell.qml")
+     -- Shell de escritorio (Material You · m3): barra superior + widgets
+     hl.exec_cmd("quickshell -p ~/.config/quickshell/m3/shell.qml")
 end)
 
 -------------------------------

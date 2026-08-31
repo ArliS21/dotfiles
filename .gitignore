@@ -1,6 +1,7 @@
 # Generated at runtime by matugen / themer (do not commit — they change per wallpaper)
 **/colors.css
 **/Palette.qml
+**/Appearance.qml
 **/colors.rasi
 **/colors-theme.conf
 

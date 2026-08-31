@@ -1,0 +1,16 @@
+AudioIcon 1.0 AudioIcon.qml
+BigClock 1.0 BigClock.qml
+CalendarCard 1.0 CalendarCard.qml
+Card 1.0 Card.qml
+ClockFlower 1.0 ClockFlower.qml
+ClockPill 1.0 ClockPill.qml
+IconButton 1.0 IconButton.qml
+MediaCard 1.0 MediaCard.qml
+MediaLyrics 1.0 MediaLyrics.qml
+MediaMini 1.0 MediaMini.qml
+ResourceCard 1.0 ResourceCard.qml
+Resources 1.0 Resources.qml
+SysIcon 1.0 SysIcon.qml
+VisualizerBars 1.0 VisualizerBars.qml
+WeatherCard 1.0 WeatherCard.qml
+Workspaces 1.0 Workspaces.qml

@@ -116,16 +116,29 @@ EOF
     # hyprland: apuntar a colores fijos vía un conf generado
     mkdir -p "${HOME}/.config/hypr"
     printf '# Material You (fallback)\n$primary = rgba(%sff)\n' "$(extract_hex 'primary')" > "${HOME}/.config/hypr/colors-theme.conf" || true
-    # quickshell theme (QtObject en módulo theme/)
-    mkdir -p "${HOME}/.config/quickshell/widgets/theme"
-    make_palette_qml "${HOME}/.config/quickshell/widgets/theme/Palette.qml"
-    printf 'Palette 1.0 Palette.qml\n' > "${HOME}/.config/quickshell/widgets/theme/qmldir"
+    # quickshell theming (Appearance lleva toda la paleta; se instancia como tipo)
+    mkdir -p "${HOME}/.config/quickshell/m3/theme"
+    make_palette_qml "${HOME}/.config/quickshell/m3/theme/Appearance.qml"
+    write_m3_qmldir "${HOME}/.config/quickshell/m3/theme/qmldir"
 }
 
-# Renderiza un QML Palette (QtObject) desde un colors.css dados.
+# Escribe el qmldir del módulo theme de m3 manteniendo TODOS los módulos
+# (no solo Appearance), para que los singletons TimeService y los data
+# components sigan resolviéndose tras regenerar la paleta.
+write_m3_qmldir() {
+    printf 'singleton Appearance 1.0 Appearance.qml\n' > "$1"
+    printf 'singleton TimeService 1.0 TimeService.qml\n' >> "$1"
+    printf 'SystemInfo 1.0 SystemInfo.qml\n' >> "$1"
+    printf 'Weather 1.0 Weather.qml\n' >> "$1"
+    printf 'MprisController 1.0 MprisController.qml\n' >> "$1"
+    printf 'Visualizer 1.0 Visualizer.qml\n' >> "$1"
+}
+
+# Renderiza un QML Appearance (singleton con toda la paleta) desde un colors.css dados.
 make_palette_qml() {
     local out="$1"
     {
+        echo "pragma Singleton"
         echo "import QtQuick"
         echo ""
         echo "QtObject {"
@@ -135,6 +148,20 @@ make_palette_qml() {
                 printf '\treadonly property color %s: "%s"\n' "$name" "$val"
             fi
         done < "${HOME}/.config/waybar/colors.css"
+        {
+            echo "\tproperty color surfaceGlass: Qt.alpha(surface_container_low, 0.82)"
+            echo "\tproperty color surfaceGlassHeavy: Qt.alpha(surface_container, 0.92)"
+            echo "\tproperty int pxSmall: 12"
+            echo "\tproperty int pxNormal: 14"
+            echo "\tproperty int pxMedium: 18"
+            echo "\tproperty int pxLarge: 30"
+            echo "\tproperty int pxHuge: 64"
+            echo "\tproperty int radiusCard: 24"
+            echo "\tproperty int radiusButton: 16"
+            echo "\tproperty real barHeight: 46"
+            echo "\tproperty real cardPadding: 18"
+            echo "\tproperty real gap: 12"
+        }
         echo "}"
     } > "$out"
 }

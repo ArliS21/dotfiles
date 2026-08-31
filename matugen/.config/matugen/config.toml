@@ -42,7 +42,7 @@ post_hook = "true"
 # -----------------------------------------------------------------------------
 [templates.quickshell]
 input_path = "./templates/quickshell-palette.qml"
-output_path = "/home/walo/.config/quickshell/widgets/theme/Palette.qml"
+output_path = "/home/walo/.config/quickshell/m3/theme/Appearance.qml"
 post_hook = "true"
 
 # -----------------------------------------------------------------------------

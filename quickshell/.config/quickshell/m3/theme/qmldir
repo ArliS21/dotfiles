@@ -1,0 +1,6 @@
+singleton Appearance 1.0 Appearance.qml
+singleton TimeService 1.0 TimeService.qml
+SystemInfo 1.0 SystemInfo.qml
+Weather 1.0 Weather.qml
+MprisController 1.0 MprisController.qml
+Visualizer 1.0 Visualizer.qml
