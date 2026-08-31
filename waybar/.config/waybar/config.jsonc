@@ -1,0 +1,171 @@
+// ════════════════════════════════════════════════════════════════
+//  Waybar · Kath Premium · config única (layout + módulos)
+//  Estilo: píldoras segmentadas flotantes (estilo dotfiles)
+//  Paleta en style.css (@define-color): edita ahí para re-tematizar.
+// ════════════════════════════════════════════════════════════════
+{
+    "layer": "top",
+    "position": "top",
+    "height": 50,          // altura de la barra
+    "spacing": 8,          // hueco entre píldoras
+    "modules-left": [
+        "custom/launcher",
+        "hyprland/workspaces",
+        "hyprland/window"
+    ],
+    "modules-center": [
+        "clock",
+        "custom/pomodoro"
+    ],
+    "modules-right": [
+        "custom/mpris",
+        "custom/disk",
+        "memory",
+        "cpu",
+        "custom/network",
+        "bluetooth",
+        "pulseaudio",
+        "tray",
+        "custom/power"
+    ],
+
+    /* ───────── Launcher ───────── */
+    "custom/launcher": {
+        "format": "󰣇",
+        "tooltip": false,
+        "on-click": "wofi --show drun --prompt 'Launcher'",
+        "on-click-right": "wofi --show drun --prompt 'Launcher'"
+    },
+
+    /* ───────── Workspaces ───────── */
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": false,
+        "format": "{icon}",
+        "format-icons": {
+            "1": "1", "2": "2", "3": "3", "4": "4", "5": "5",
+            "6": "6", "7": "7", "8": "8", "9": "9", "0": "0",
+            "default": "•"
+        },
+        "persistent-workspaces": {
+            "*": 5
+        },
+        "on-click": "activate",
+        "tooltip-format": "{name}: {windows} ventanas"
+    },
+
+    /* ───────── Ventana focada ───────── */
+    "hyprland/window": {
+        "format": "{title}",
+        "max-length": 42,
+        "separate-outputs": true,
+        "tooltip-format": "{class}",
+        "rewrite": {
+            "Google Chrome": "Chrome",
+            "Mozilla Firefox": "Firefox",
+            "Mozilla Firefox Beta": "Firefox β",
+            "org.gnome.Nautilus": "Archivos",
+            "code": "VS Code",
+            "kitty": "Kitty"
+        }
+    },
+
+    /* ───────── Reloj ───────── */
+    "clock": {
+        "format": "󰥔 {:%H:%M}",
+        "format-alt": "{:%H:%M:%S}",
+        "tooltip-format": "{:%A, %d de %B de %Y — %H:%M}"
+    },
+
+    /* ───────── Pomodoro ───────── */
+    "custom/pomodoro": {
+        "exec": "~/.config/waybar/scripts/pomodoro-status.sh",
+        "interval": 1,
+        "return-type": "json",
+        "on-click": "~/.config/waybar/scripts/pomodoro.sh toggle",
+        "tooltip-format": "Pomodoro\nClic: iniciar / detener"
+    },
+
+    /* ───────── Reproductor (mpris) ───────── */
+    "custom/mpris": {
+        "exec-if": "playerctl metadata --format '{{title}}' >/dev/null 2>&1",
+        "exec": "~/.config/waybar/scripts/mp-mpris.sh",
+        "interval": 2,
+        "return-type": "json",
+        "on-click": "playerctl play-pause",
+        "on-right-click": "playerctl next",
+        "on-scroll-up": "playerctl next",
+        "on-scroll-down": "playerctl previous",
+        "tooltip-format": "Reproductor\nClic: play/pausa · Der/d.: siguiente"
+    },
+
+    /* ───────── Disco (/) ───────── */
+    "custom/disk": {
+        "exec": "~/.config/waybar/scripts/disk-state.sh",
+        "interval": 120,
+        "return-type": "json",
+        "tooltip-format": "Disco / (raíz)\nUso calculado"
+    },
+
+    /* ───────── Memoria ───────── */
+    "memory": {
+        "interval": 3,
+        "format": "󰘚 {percentage}%",
+        "tooltip-format": "RAM: {used:0.1f} GiB / {total:0.1f} GiB"
+    },
+
+    /* ───────── CPU ───────── */
+    "cpu": {
+        "interval": 3,
+        "format": "󰍛 {usage}%",
+        "tooltip-format": "CPU: {usage}% · {freq} MHz"
+    },
+
+    /* ───────── Red / Wi-Fi ───────── */
+    "custom/network": {
+        "exec": "~/.config/waybar/scripts/wifi-state.sh",
+        "interval": 15,
+        "return-type": "json",
+        "tooltip-format": "Red:\nClic: elegir red · Clic der.: modo avión",
+        "on-click": "/home/walo/.config/waybar/scripts/wifi-menu.sh",
+        "on-right-click": "/home/walo/.config/waybar/scripts/airplane-toggle.sh"
+    },
+
+    /* ───────── Bluetooth ───────── */
+    "bluetooth": {
+        "format": "󰂯",
+        "format-disabled": "󰂲",
+        "format-connected": "󰂱 {num_connections}",
+        "tooltip-format": "Bluetooth\nClic: menú de dispositivos",
+        "on-click": "/home/walo/.config/waybar/scripts/bt-menu.sh",
+        "on-scroll-up": "bluetoothctl power on",
+        "on-scroll-down": "bluetoothctl power off"
+    },
+
+    /* ───────── Audio ───────── */
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰖁 Muted",
+        "format-icons": {
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "tooltip-format": "Audio\nClic: salida / entrada / silencio",
+        "on-click": "/home/walo/.config/waybar/scripts/audio-menu.sh",
+        "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +5%",
+        "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -5%",
+        "on-scroll": ""
+    },
+
+    /* ───────── Bandeja ───────── */
+    "tray": {
+        "spacing": 6
+    },
+
+    /* ───────── Menú de energía ───────── */
+    "custom/power": {
+        "exec-if": "false",
+        "format": "⏻ ",
+        "tooltip-format": "Bloquear · Suspender · Cerrar sesión\nReiniciar · Apagar",
+        "on-click": "/home/walo/.config/waybar/scripts/power-menu.sh"
+    }
+}

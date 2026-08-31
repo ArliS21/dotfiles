@@ -1,0 +1,231 @@
+/* ════════════════════════════════════════════════════════════════
+   Waybar · Material You · píldoras flotantes dinámicas
+   ────────────────────────────────────────────────────────────────
+   🎨 Los colores los genera matugen (<wallpaper> → tokens).
+      NO edites colores aquí: cambia el wallpaper con  themer  o
+      ajusta los tokens en ~/dotfiles/matugen/templates.
+   ════════════════════════════════════════════════════════════════ */
+
+/* Si matugen aún no corrió, caemos a una paleta Material de respaldo.
+   colors.css es sobrescrito por matugen/themer cada vez que cambias fondo. */
+@import "colors.css";
+
+/* Semántica (estos NO los genera matugen; se derivan de los tokens) */
+@define-color bg           alpha(@surface_container_low, 0.78);
+@define-color bg_hover     @surface_container_high;
+@define-color bg_solid     @surface_container_highest;
+@define-color border       alpha(@outline_variant, 0.35);
+@define-color border_hi    alpha(@outline, 0.55);
+
+@define-color accent       @primary;
+@define-color on_accent    @on_primary;
+@define-color accent_dim   alpha(@primary, 0.75);
+
+@define-color text         @on_surface;
+@define-color dim          @on_surface_variant;
+@define-color faint        alpha(@on_surface_variant, 0.55);
+
+@define-color warn         @error_container;
+@define-color warn_text    @on_error_container;
+@define-color ok           @tertiary;
+@define-color yellow       @tertiary;
+@define-color neutral      @outline;
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: @text;
+    margin-top: 8px;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: transparent;
+    border: none;
+}
+
+/* ───────── Píldoras base (compartido) ───────── */
+#custom-launcher,
+#workspaces,
+#window,
+#clock,
+#custom-pomodoro,
+#custom-mpris,
+#custom-disk,
+#memory,
+#cpu,
+#custom-network,
+#bluetooth,
+#pulseaudio,
+#tray {
+    background: @bg;
+    border: 1px solid @border;
+    border-top: 1px solid @border_hi;
+    border-radius: 16px;
+    padding: 3px 12px;
+    margin: 0 2px;
+    color: @text;
+    transition: all 0.18s ease;
+}
+
+/* ───────── Workspaces ───────── */
+#workspaces {
+    padding: 3px 6px;
+}
+
+#custom-launcher {
+    font-size: 16px;
+    padding: 3px 14px;
+    color: @accent;
+}
+#custom-launcher:hover {
+    background: @bg_hover;
+    color: @text;
+}
+
+#workspaces button {
+    min-width: 22px;
+    padding: 1px 7px;
+    margin: 1px 2px;
+    border-radius: 12px;
+    color: @dim;
+    background: transparent;
+    transition: all 0.16s ease;
+}
+
+#workspaces button:hover {
+    color: @text;
+    background: @bg_hover;
+}
+
+#workspaces button.empty {
+    color: @faint;
+}
+
+#workspaces button.active {
+    color: @on_accent;
+    background: @accent;
+}
+
+#workspaces button.urgent {
+    color: @warn_text;
+    background: @warn;
+}
+
+/* ───────── Ventana focada ───────── */
+#window {
+    color: @dim;
+    font-style: italic;
+    font-weight: 500;
+}
+
+/* ───────── Reloj / centro ───────── */
+#clock {
+    font-size: 14px;
+    font-weight: 700;
+    color: @accent;
+    padding: 3px 16px;
+}
+
+#clock:hover {
+    color: @text;
+}
+
+#custom-pomodoro.work  { color: @accent; }
+#custom-pomodoro.break { color: @yellow; }
+#custom-pomodoro.idle  { color: @faint; }
+
+/* ───────── Módulos del sistema ───────── */
+#custom-mpris,
+#custom-disk,
+#memory,
+#cpu,
+#custom-network,
+#bluetooth,
+#pulseaudio {
+    padding: 3px 11px;
+    color: @dim;
+}
+
+#custom-mpris:hover,
+#custom-disk:hover,
+#memory:hover,
+#cpu:hover,
+#custom-network:hover,
+#bluetooth:hover,
+#pulseaudio:hover {
+    color: @accent;
+    background: @bg_hover;
+}
+
+#cpu.low,    #memory.low    { color: @ok; }
+#cpu.medium, #memory.medium { color: @yellow; }
+#cpu.high,   #memory.high   { color: @warn; }
+
+#cpu, #memory {
+    border-bottom: 2px solid transparent;
+}
+#cpu.medium,  #memory.medium  { border-bottom-color: @yellow; }
+#cpu.high,    #memory.high    { border-bottom-color: @warn; }
+
+#custom-mpris.playing { color: @accent; }
+#custom-mpris.paused  { color: @dim; }
+#custom-mpris.idle    { color: transparent; }
+
+#custom-network.connected    { color: @accent; }
+#custom-network.disconnected { color: @warn; }
+#custom-network.airplane     { color: @yellow; }
+
+#bluetooth.connected { color: @accent; }
+#bluetooth.disabled  { color: @neutral; }
+
+#pulseaudio.muted    { color: @neutral; }
+
+/* ───────── Bandeja ───────── */
+#tray {
+    padding: 3px 10px;
+}
+#tray > .passive { -gtk-icon-effect: dim; }
+#tray > .needs-attention { -gtk-icon-effect: highlight; }
+
+/* ───────── Energía ───────── */
+#custom-power {
+    background: @bg;
+    border: 1px solid @border;
+    border-top: 1px solid @border_hi;
+    border-radius: 16px;
+    padding: 2px 14px;
+    margin-left: 2px;
+    font-size: 16px;
+    color: @accent;
+    transition: all 0.18s ease;
+}
+
+#custom-power:hover {
+    color: @warn_text;
+    background: @warn;
+    border-color: @warn;
+}
+
+/* ───────── Tooltips ───────── */
+tooltip {
+    background: @bg_solid;
+    border: 1px solid @border_hi;
+    border-radius: 12px;
+}
+
+tooltip label {
+    color: @text;
+    padding: 6px 10px;
+}

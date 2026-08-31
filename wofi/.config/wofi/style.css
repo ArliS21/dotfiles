@@ -1,0 +1,89 @@
+/* ════════════════════════════════════════════════════════════
+   wofi · Material You (tokens dinámicos)
+   ────────────────────────────────────────────────────────────────
+   🎨 Colores generados por matugen desde el wallpaper.
+      Si matugen no está instalado se usa la paleta de respaldo.
+   ════════════════════════════════════════════════════════════ */
+
+@import "colors.css";
+
+@define-color bg        alpha(@surface_container, 0.82);
+@define-color bg_input  alpha(@surface_container_high, 0.90);
+@define-color border    alpha(@outline_variant, 0.35);
+@define-color border_hi alpha(@outline, 0.55);
+@define-color accent    @primary;
+@define-color accent_on @on_primary_container;
+@define-color text      @on_surface;
+@define-color dim       @on_surface_variant;
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 14px;
+    color: @text;
+}
+
+window {
+    background-color: @bg;
+    border-radius: 20px;
+    border: 1px solid @border;
+    border-top: 1px solid @border_hi;
+    padding: 6px;
+    box-shadow: 0 12px 40px alpha(#000000, 0.60);
+}
+
+#scroll {
+    border-radius: 14px;
+    background-color: transparent;
+}
+
+#list {
+    background-color: transparent;
+    border-radius: 14px;
+}
+
+#input {
+    background-color: @bg_input;
+    border: 1px solid @border;
+    border-radius: 12px;
+    padding: 8px 12px;
+    margin: 4px 4px 8px 4px;
+    color: @text;
+    font-weight: 700;
+}
+
+#input:focus {
+    border-color: @accent;
+    box-shadow: 0 0 0 2px alpha(@accent, 0.30);
+}
+
+#prompt {
+    color: @dim;
+    font-weight: 700;
+    margin-right: 8px;
+}
+
+#text {
+    background-color: transparent;
+    padding: 9px 14px;
+    margin: 2px 4px;
+    border-radius: 12px;
+    color: @dim;
+    font-weight: 600;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+#text:hover {
+    background-color: alpha(@accent, 0.22);
+    color: @text;
+}
+
+#text:active {
+    color: @accent;
+}
+
+#text:selected {
+    background-color: @accent;
+    color: @on_primary;
+    font-weight: 700;
+    box-shadow: 0 0 14px alpha(@accent, 0.45);
+}
