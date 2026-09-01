@@ -1,19 +1,5 @@
-# Generated at runtime by matugen / themer (do not commit — they change per wallpaper)
-**/colors.css
-**/Palette.qml
-**/Appearance.qml
-**/colors.rasi
-**/colors-theme.conf
-
-# Generated hybrid theme conf
-hypr/.config/hypr/colors-theme.conf
-
-# keep the static qmldir module definitions
-!**/qmldir
-
-# Old snapshots / backups
-**/snapshot*/
-**/*.tar.gz
-**/*.bak-*
+# Generated at runtime by theming (do not commit — they change per wallpaper)
 **/*.bak
+**/*.bak-*
+**/*.tar.gz
 docs/backup/

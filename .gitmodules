@@ -1,0 +1,3 @@
+[submodule "quickshell/.config/quickshell/end4-pC"]
+	path = quickshell/.config/quickshell/end4-pC
+	url = https://github.com/pctrade/end4-pC.git
