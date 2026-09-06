@@ -5,7 +5,6 @@ abseil-cpp
 accountsservice
 acl
 ada
-adw-gtk-theme-git
 adwaita-cursors
 adwaita-fonts
 adwaita-icon-theme
@@ -54,7 +53,6 @@ boost-libs
 breeze
 breeze-cursors
 breeze-icons
-breeze-plus
 brightnessctl
 brotli
 btop
@@ -89,8 +87,6 @@ cpptrace
 cpupower
 cryptsetup
 curl
-curseforge
-darkly-bin
 dart-sass
 dav1d
 db5.3
@@ -100,7 +96,6 @@ dbus-broker-units
 dbus-units
 dconf
 ddcutil
-debtap
 debugedit
 default-cursors
 desktop-file-utils
@@ -117,13 +112,6 @@ ebook-tools
 editorconfig-core-c
 efibootmgr
 efivar
-elephant
-elephant-clipboard
-elephant-desktopapplications
-elephant-files
-elephant-runner
-elephant-symbols
-elephant-windows
 elfutils
 ell
 exempi
@@ -210,7 +198,6 @@ go
 go-yq
 gobject-introspection
 gobject-introspection-runtime
-google-chrome
 google-glog
 gperftools
 gpgme
@@ -250,7 +237,6 @@ gvfs
 gzip
 harfbuzz
 hdf5
-heroic-games-launcher-bin
 hicolor-icon-theme
 hidapi
 highway
@@ -258,8 +244,6 @@ hip-runtime-amd
 hipblas
 hipblas-common
 hsa-rocr
-html2markdown
-html2markdown-debug
 hunspell
 hwdata
 hwloc
@@ -285,21 +269,6 @@ i2c-tools
 iana-etc
 icu
 iio-sensor-proxy
-illogical-impulse-audio
-illogical-impulse-backlight
-illogical-impulse-basic
-illogical-impulse-bibata-modern-classic-bin
-illogical-impulse-fonts-themes
-illogical-impulse-hyprland
-illogical-impulse-kde
-illogical-impulse-microtex-git
-illogical-impulse-microtex-git-debug
-illogical-impulse-portal
-illogical-impulse-python
-illogical-impulse-quickshell-git
-illogical-impulse-screencapture
-illogical-impulse-toolkit
-illogical-impulse-widgets
 imagemagick
 imath
 imlib2
@@ -786,7 +755,6 @@ llvm-libs
 lm_sensors
 lmdb
 localsearch
-localsend-bin
 lsb-release
 lsof
 lua
@@ -821,8 +789,6 @@ mpdecimal
 mpfr
 mpg123
 mpv
-mpvpaper
-mpvpaper-debug
 mtdev
 mujs
 muparser
@@ -860,7 +826,6 @@ ollama
 ollama-rocm
 onetbb
 oniguruma
-openai-chatgpt
 openal
 opencode
 opencore-amr
@@ -875,7 +840,6 @@ opus
 orc
 osinfo-db
 ostree
-otf-space-grotesk
 p11-kit
 pacman
 pacman-contrib
@@ -888,8 +852,6 @@ pangomm
 pangomm-2.48
 papirus-icon-theme
 parted
-paru
-paru-debug
 passim
 patch
 patchelf
@@ -934,7 +896,6 @@ procps-ng
 projectm
 protobuf
 protobuf-c
-protonup-qt
 psmisc
 pugixml
 pyalpm
@@ -953,7 +914,6 @@ python-dateutil
 python-dbus
 python-fonttools
 python-gevent
-python-gevent-eventemitter
 python-gobject
 python-greenlet
 python-h11
@@ -961,7 +921,6 @@ python-html2text
 python-i3ipc
 python-idna
 python-iniconfig
-python-inputs
 python-installer
 python-jaraco.collections
 python-jaraco.context
@@ -994,7 +953,6 @@ python-pyxdg
 python-requests
 python-setuptools
 python-six
-python-steam
 python-tqdm
 python-urllib3
 python-vcrpy
@@ -1022,7 +980,6 @@ qt5-translations
 qt5-wayland
 qt5-x11extras
 qt6-5compat
-qt6-avif-image-plugin
 qt6-base
 qt6-declarative
 qt6-graphs
@@ -1070,7 +1027,6 @@ sbc
 scdoc
 sdbus-cpp
 sddm
-sddm-astronaut-theme
 sdl12-compat
 sdl2-compat
 sdl3
@@ -1146,10 +1102,6 @@ ttf-dejavu
 ttf-hack
 ttf-jetbrains-mono-nerd
 ttf-liberation
-ttf-material-symbols-variable-git
-ttf-readex-pro
-ttf-rubik-vf
-ttf-twemoji
 twolame
 tzdata
 uchardet
@@ -1254,7 +1206,6 @@ vulkan-icd-loader
 vulkan-mesa-implicit-layers
 vulkan-radeon
 vulkan-tools
-walker
 waybar
 wayland
 wayland-protocols
@@ -1265,8 +1216,6 @@ wget
 which
 wireplumber
 wl-clipboard
-wlogout
-wlogout-debug
 wob
 woff2
 wofi
@@ -1309,8 +1258,6 @@ xorgproto
 xvidcore
 xxhash
 xz
-yay
-yay-debug
 ydotool
 yyjson
 zenity

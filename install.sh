@@ -4,6 +4,11 @@ set -euo pipefail
 
 repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 backup_suffix="before-dotfiles-$(date +%Y%m%d-%H%M%S)"
+install_packages=false
+
+if [ "${1:-}" = "--install-packages" ]; then
+    install_packages=true
+fi
 
 backup_existing() {
     local destination="$1"
@@ -41,8 +46,6 @@ link_path dolphin/.config/dolphinrc .config/dolphinrc
 link_path kde/.config/kdeglobals .config/kdeglobals
 link_path kde/.config/mimeapps.list .config/mimeapps.list
 link_path illogical-impulse/.config/illogical-impulse/config.json .config/illogical-impulse/config.json
-link_path local/bin/openwallpaper-window .local/bin/openwallpaper-window
-link_path openwallpaper/.local/share/openwallpaper/scene-3576110618-openwallpaper .local/share/openwallpaper/scene-3576110618-openwallpaper
 link_path home/.bashrc .bashrc
 link_path home/.bash_profile .bash_profile
 link_path home/.bash_logout .bash_logout
@@ -57,6 +60,34 @@ end4_dir="$repo_dir/quickshell/.config/quickshell/end4-pC"
 cp -- "$overlay_dir/modules-ii-background-Background.qml" "$end4_dir/modules/ii/background/Background.qml"
 cp -- "$overlay_dir/switchwall.sh" "$end4_dir/scripts/colors/switchwall.sh"
 cp -- "$overlay_dir/waywallen-theme-sync.sh" "$end4_dir/scripts/colors/waywallen-theme-sync.sh"
+
+install_from_file() {
+    local package_file="$1"
+    shift
+    mapfile -t package_names < <(sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' "$package_file")
+    [ "${#package_names[@]}" -gt 0 ] || return 0
+    "$@" "${package_names[@]}"
+}
+
+if [ "$install_packages" = true ]; then
+    mapfile -t official_packages < <(sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' "$repo_dir/packages/desktop-official.txt")
+    sudo pacman -S --needed --noconfirm "${official_packages[@]}"
+
+    if command -v yay >/dev/null 2>&1; then
+        install_from_file "$repo_dir/packages/desktop-aur.txt" yay -S --needed --noconfirm
+    elif command -v paru >/dev/null 2>&1; then
+        install_from_file "$repo_dir/packages/desktop-aur.txt" paru -S --needed --noconfirm
+    else
+        echo "No se encontró yay ni paru; revisa packages/desktop-aur.txt."
+    fi
+
+    if command -v flatpak >/dev/null 2>&1; then
+        flatpak --user remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+        install_from_file "$repo_dir/packages/flatpak.txt" flatpak install --user -y flathub
+    else
+        echo "Flatpak no está instalado; revisa packages/flatpak.txt."
+    fi
+fi
 
 systemctl --user daemon-reload 2>/dev/null || true
 

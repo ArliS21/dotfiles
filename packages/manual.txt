@@ -1,0 +1,6 @@
+# Programs currently used that are not owned by pacman/AUR.
+# They are intentionally not copied as binaries into this repository.
+
+# Waywallen 0.3.8: ~/.local/bin/waywallen
+# Waywallen's Wallpaper Engine plugin: ~/.local/share/waywallen/plugins/
+# The Steam Workshop assets remain managed by Steam.
