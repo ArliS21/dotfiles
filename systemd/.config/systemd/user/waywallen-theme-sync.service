@@ -1,0 +1,14 @@
+[Unit]
+Description=Sync Quickshell Material colors with Waywallen wallpaper
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/dotfiles/quickshell/.config/quickshell/end4-pC/scripts/colors/waywallen-theme-sync.sh
+Restart=always
+RestartSec=5
+Environment=ILLOGICAL_IMPULSE_VIRTUAL_ENV=%h/.local/state/quickshell/.venv
+
+[Install]
+WantedBy=graphical-session.target

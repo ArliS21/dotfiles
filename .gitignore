@@ -3,3 +3,30 @@
 **/*.bak-*
 **/*.tar.gz
 docs/backup/
+
+# Local/runtime state and credentials
+**/*.codex-backup
+**/*.sqlite*
+**/*.db
+**/*.token
+**/*.pem
+**/*.key
+**/.env*
+**/Cookies
+**/Login Data
+**/askpass
+illogical-impulse-config.json
+
+# Kept as compatibility copies; the canonical Hyprland package owns these.
+hypridle/.config/hypr/hypridle.conf
+hyprlock/.config/hypr/hyprlock.conf
+hyprlock/.config/hypr/colors.conf
+
+# systemd enablement links are machine-local and package-managed
+systemd/.config/systemd/user/*.wants/
+systemd/.config/systemd/user/pipewire-session-manager.service
+
+# Generated theme output; regenerate it from matugen templates
+gtk/.config/gtk-3.0/gtk.css
+gtk/.config/gtk-4.0/gtk.css
+quickshell/.config/quickshell/ii/assets/images/generated/

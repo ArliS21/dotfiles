@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+backup_suffix="before-dotfiles-$(date +%Y%m%d-%H%M%S)"
+
+backup_existing() {
+    local destination="$1"
+    if [ -e "$destination" ] || [ -L "$destination" ]; then
+        mv -- "$destination" "${destination}.${backup_suffix}"
+    fi
+}
+
+link_path() {
+    local source="$repo_dir/$1"
+    local destination="$HOME/$2"
+    mkdir -p -- "$(dirname -- "$destination")"
+    if [ -L "$destination" ] && [ "$(readlink -- "$destination")" = "$source" ]; then
+        return
+    fi
+    backup_existing "$destination"
+    ln -s -- "$source" "$destination"
+}
+
+git -C "$repo_dir" submodule update --init --recursive
+
+link_path hypr/.config/hypr .config/hypr
+link_path quickshell/.config/quickshell .config/quickshell
+link_path btop/.config/btop .config/btop
+link_path cava/.config/cava .config/cava
+link_path fish/.config/fish .config/fish
+link_path fuzzel/.config/fuzzel .config/fuzzel
+link_path ghostty/.config/ghostty .config/ghostty
+link_path kitty/.config/kitty .config/kitty
+link_path matugen/.config/matugen .config/matugen
+link_path waywallen/.config/waywallen .config/waywallen
+link_path gtk/.config/gtk-3.0 .config/gtk-3.0
+link_path gtk/.config/gtk-4.0 .config/gtk-4.0
+link_path dolphin/.config/dolphinrc .config/dolphinrc
+link_path kde/.config/kdeglobals .config/kdeglobals
+link_path kde/.config/mimeapps.list .config/mimeapps.list
+link_path illogical-impulse/.config/illogical-impulse/config.json .config/illogical-impulse/config.json
+link_path local/bin/openwallpaper-window .local/bin/openwallpaper-window
+link_path openwallpaper/.local/share/openwallpaper/scene-3576110618-openwallpaper .local/share/openwallpaper/scene-3576110618-openwallpaper
+link_path home/.bashrc .bashrc
+link_path home/.bash_profile .bash_profile
+link_path home/.bash_logout .bash_logout
+
+while IFS= read -r -d '' unit_file; do
+    relative_unit="${unit_file#"$repo_dir/systemd/.config/systemd/user/"}"
+    link_path "systemd/.config/systemd/user/$relative_unit" ".config/systemd/user/$relative_unit"
+done < <(find "$repo_dir/systemd/.config/systemd/user" -type f -print0)
+
+overlay_dir="$repo_dir/quickshell/overrides/end4-pC"
+end4_dir="$repo_dir/quickshell/.config/quickshell/end4-pC"
+cp -- "$overlay_dir/modules-ii-background-Background.qml" "$end4_dir/modules/ii/background/Background.qml"
+cp -- "$overlay_dir/switchwall.sh" "$end4_dir/scripts/colors/switchwall.sh"
+cp -- "$overlay_dir/waywallen-theme-sync.sh" "$end4_dir/scripts/colors/waywallen-theme-sync.sh"
+
+systemctl --user daemon-reload 2>/dev/null || true
+
+echo "Dotfiles instalados desde $repo_dir"
+echo "Revisa los archivos *.${backup_suffix} si se creó algún respaldo."

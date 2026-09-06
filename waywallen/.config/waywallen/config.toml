@@ -1,0 +1,87 @@
+[global]
+last_wallpaper = "55"
+queue_mode = "sequential"
+rotation_secs = 0
+audio_fade_ms = 500
+mute_when_other_audio = false
+audio_capture_enabled = true
+manual_muted = false
+wallpaper_filter_json = '{"filters":[],"filter_logics":[]}'
+wallpaper_sorts = []
+wallpaper_skip_types = []
+wallpaper_filter_tags = []
+wallpaper_skip_content_ratings = []
+plugin_update_notifications = true
+duplicate_renderers_for_same_wallpaper = false
+pointer_forwarding_enabled = true
+autostart_enabled = false
+hide_tray_icon = false
+debug_logging_enabled = false
+
+[global.renderer]
+enable_audio = true
+volume = 100
+
+[global.layout]
+fillmode = "preserve_aspect_crop"
+align = "center"
+rotation = "normal"
+
+[global.layout.location]
+x = 50
+y = 50
+
+[global.auto_replay]
+any_window = "none"
+focused = "none"
+maximized = "pause"
+fullscreen = "pause"
+session_locked = "none"
+session_inactive = "stop"
+
+[global.pause_effect]
+kind = "none"
+
+[global.pause_effect.blur]
+radius = 30
+
+[plugin.wescene-renderer]
+msaa = "1"
+render_node = ""
+volume = "100"
+enable_audio = "true"
+hwdec = "auto"
+resolution = "2"
+fps = "20"
+custom_extent = "1080"
+
+[plugin.waywallen-video]
+loop_file = "inf"
+enable_audio = "true"
+hwdec = "auto"
+volume = "100"
+render_node = ""
+resolution = "0"
+fps = "20"
+
+[plugin.waywallen-image]
+render_node = ""
+resolution = "0"
+fps = "20"
+
+[plugin.weweb-renderer]
+shared_texture_enabled = "true"
+remote_debugging_port = "0"
+render_node = ""
+volume = "100"
+enable_audio = "true"
+fps = "20"
+resolution = "2"
+
+[display.layer-7c45f2867f369f11587084113229623e]
+last_wallpaper = "55"
+
+[display.layer-86eee49143c051632c0b932bc75c0244]
+last_wallpaper = "55"
+
+[canvas]

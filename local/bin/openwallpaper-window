@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -u
+
+display=${1:?missing display}
+scene=${2:?missing scene}
+wallpaperd="$HOME/.local/bin/wallpaperd"
+
+scene_dir=$(dirname -- "$scene")
+scene_file=$(basename -- "$scene")
+cd -- "$scene_dir"
+
+"$wallpaperd" --display="$display" --window --no-audio "$scene_file" &
+child=$!
+
+cleanup() {
+    kill -TERM "$child" 2>/dev/null || true
+    wait "$child" 2>/dev/null || true
+}
+trap cleanup INT TERM EXIT
+
+address=""
+for _ in $(seq 1 60); do
+    address=$(hyprctl clients -j 2>/dev/null | jq -r --arg pid "$child" '
+        .[] | objects
+        | select((.pid|tostring) == $pid and (.class // "") == "wallpaperd")
+        | .address' | head -n 1)
+    [ -n "$address" ] && [ "$address" != "null" ] && break
+    sleep 0.25
+done
+
+if [ -n "$address" ] && [ "$address" != "null" ]; then
+    monitor=$(hyprctl monitors -j 2>/dev/null | jq -r --arg name "$display" '.[] | select(.name == $name) | [.x,.y,.width,.height] | @tsv')
+    IFS=$'\t' read -r x y width height <<< "$monitor"
+
+    hyprctl dispatch "hl.dsp.window.float({ action = \"set\", window = \"address:$address\" })" >/dev/null 2>&1 || true
+    hyprctl dispatch "hl.dsp.window.pin({ action = \"set\", window = \"address:$address\" })" >/dev/null 2>&1 || true
+    hyprctl dispatch "hl.dsp.window.move({ monitor = \"$display\", window = \"address:$address\" })" >/dev/null 2>&1 || true
+    hyprctl dispatch "hl.dsp.window.resize({ x = $width, y = $height, relative = false, window = \"address:$address\" })" >/dev/null 2>&1 || true
+    hyprctl dispatch "hl.dsp.window.move({ x = $x, y = $y, relative = false, window = \"address:$address\" })" >/dev/null 2>&1 || true
+    hyprctl dispatch "hl.dsp.window.alter_zorder({ mode = \"bottom\", window = \"address:$address\" })" >/dev/null 2>&1 || true
+fi
+
+wait "$child"
