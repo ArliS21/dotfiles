@@ -60,6 +60,12 @@ end4_dir="$repo_dir/quickshell/.config/quickshell/end4-pC"
 cp -- "$overlay_dir/modules-ii-background-Background.qml" "$end4_dir/modules/ii/background/Background.qml"
 cp -- "$overlay_dir/switchwall.sh" "$end4_dir/scripts/colors/switchwall.sh"
 cp -- "$overlay_dir/waywallen-theme-sync.sh" "$end4_dir/scripts/colors/waywallen-theme-sync.sh"
+cp -- "$overlay_dir/GpuUsage.qml" "$end4_dir/services/GpuUsage.qml"
+cp -- "$overlay_dir/Resources.qml" "$end4_dir/modules/ii/bar/Resources.qml"
+cp -- "$overlay_dir/ResourcesPopup.qml" "$end4_dir/modules/ii/bar/ResourcesPopup.qml"
+cp -- "$overlay_dir/PersonalConfig.qml" "$end4_dir/modules/ii/settings/pages/PersonalConfig.qml"
+cp -- "$overlay_dir/SettingsContent.qml" "$end4_dir/modules/ii/settings/SettingsContent.qml"
+cp -- "$overlay_dir/personal-settings.py" "$end4_dir/scripts/personal-settings.py"
 
 install_from_file() {
     local package_file="$1"
